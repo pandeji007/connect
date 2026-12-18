@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1098872049490",
+    "project_id": "connect-c328f",
+    "storage_bucket": "connect-c328f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1098872049490:android:d9ad3f2663fd94668fb48b",
+        "android_client_info": {
+          "package_name": "com.example.connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSZVV4HWIvlnpP4iz4M2gLQerLHIBlFd8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
