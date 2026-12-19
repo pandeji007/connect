@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: "Connect",
-      // theme: AppTheme.lightTheme,
+      theme: AppTheme.lightTheme,
       // initialRoute: AppPage.routes,
       debugShowCheckedModeBanner: false,
     );
