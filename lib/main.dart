@@ -1,4 +1,5 @@
 import 'package:connect/firebase_options.dart';
+import 'package:connect/routes/app_page.dart';
 import 'package:connect/themes/app_theme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: "Connect",
       theme: AppTheme.lightTheme,
-      // initialRoute: AppPage.routes,
+      initialRoute: AppPage.initial,
       debugShowCheckedModeBanner: false,
     );
   }
