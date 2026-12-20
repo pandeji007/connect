@@ -1,9 +1,10 @@
 import 'package:connect/models/user_model.dart';
+import 'package:connect/services/firestore_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirestoreService _firestoreService = FirestoreService;
+  final FirestoreService _firestoreService = FirestoreService();
 
   User? get currentUsers => _auth.currentUser;
   String? get currentUserId => _auth.currentUser?.uid;
