@@ -20,6 +20,7 @@ class MyApp extends StatelessWidget {
       title: "Connect",
       theme: AppTheme.lightTheme,
       initialRoute: AppPage.initial,
+      getPages: AppPage.routes,
       debugShowCheckedModeBanner: false,
     );
   }
