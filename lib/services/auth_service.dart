@@ -11,7 +11,7 @@ class AuthService {
 
   Stream<User?> get authStateChange => _auth.authStateChanges();
 
-  Future<UserModel> signIn(
+  Future<UserModel?> signIn(
     String email,
     String password,
     String displayName,
