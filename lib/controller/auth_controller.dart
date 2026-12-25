@@ -52,11 +52,32 @@ class AuthController extends GetxController {
     _isInitialized.value = true;
   }
 
-  Future<void> signIn(String email, String password, String displayName) async {
+  Future<void> signIn(String email, String password) async {
     try {
       _isLoading.value = true;
       _error.value = '';
-      UserModel? userModel = await _authService.signIn(
+      UserModel? userModel = await _authService.signIn(email, password);
+      if (userModel != null) {
+        _userModel.value = userModel;
+        Get.offAllNamed(AppRoutes.main);
+      }
+    } catch (e) {
+      _error.value = e.toString();
+      Get.snackbar('Error', 'Failed to SignIn');
+    } finally {
+      _isLoading.value = false;
+    }
+  }
+
+  Future<void> register(
+    String email,
+    String password,
+    String displayName,
+  ) async {
+    try {
+      _isLoading.value = true;
+      _error.value = '';
+      UserModel? userModel = await _authService.register(
         email,
         password,
         displayName,
@@ -67,7 +88,7 @@ class AuthController extends GetxController {
       }
     } catch (e) {
       _error.value = e.toString();
-      Get.snackbar('Error', 'Failed to SignIn');
+      Get.snackbar('Error', 'Failed to Create Account');
     } finally {
       _isLoading.value = false;
     }

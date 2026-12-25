@@ -1,4 +1,6 @@
 import 'package:connect/routes/app_routes.dart';
+import 'package:connect/views/auth/login_page.dart';
+import 'package:connect/views/auth/register_page.dart';
 import 'package:connect/views/auth/splash_page.dart';
 import 'package:get/get.dart';
 
@@ -11,12 +13,20 @@ class AppPage {
       // binding: BindingsBuilder((){Get.put(SplashController());}),
     ),
 
-    // GetPage(name: AppRoutes.login, page:() => const LoginPage(),binding: BindingsBuilder((){
-    //   Get.put(LoginController());
-    // }), ),
-    // GetPage(name: AppRoutes.register, page:() => const RegisterPage(),binding: BindingsBuilder((){
-    //   Get.put(RegisterController());
-    // }), ),
+    GetPage(
+      name: AppRoutes.login,
+      page: () => const LoginPage(),
+      // binding: BindingsBuilder((){
+      //   Get.put(LoginController());
+      // }),
+    ),
+    GetPage(
+      name: AppRoutes.register,
+      page: () => const RegisterPage(),
+      // binding: BindingsBuilder((){
+      //   Get.put(RegisterController());
+      // }),
+    ),
     // GetPage(name: AppRoutes.forgetPassWord, page:() => const ForgetPasswordPage(),binding: BindingsBuilder((){
     //   Get.put(ForgetPasswordController());
     // }), ),

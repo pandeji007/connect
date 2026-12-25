@@ -11,7 +11,24 @@ class AuthService {
 
   Stream<User?> get authStateChange => _auth.authStateChanges();
 
-  Future<UserModel?> signIn(
+  Future<UserModel?> signIn(String email, String password) async {
+    try {
+      UserCredential result = await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      User? user = result.user;
+      if (user != null) {
+        await _firestoreService.updateUserOnlineStatus(user.uid, true);
+        return await _firestoreService.getUser(user.uid);
+      }
+      return null;
+    } catch (e) {
+      throw Exception('Failed To Sign In:${e.toString()}');
+    }
+  }
+
+  Future<UserModel?> register(
     String email,
     String password,
     String displayName,
@@ -38,7 +55,7 @@ class AuthService {
       }
       return null;
     } catch (e) {
-      throw Exception('Fail To Sign In:${e.toString()}');
+      throw Exception('Fail To Register In:${e.toString()}');
     }
   }
 

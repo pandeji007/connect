@@ -1,3 +1,4 @@
+import 'package:connect/controller/auth_controller.dart';
 import 'package:connect/routes/app_routes.dart';
 import 'package:connect/themes/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -30,19 +31,19 @@ class _SplashPageState extends State<SplashPage>
       CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
     );
     _animationController.forward();
-    //_checkAuthNavigation();
+    _checkAuthNavigation();
   }
 
-  // void _checkAuthNavigation() async {
-  //   await Future.delayed(Duration(seconds: 3));
-  //   final authController = Get.put(AuthController(), permanent: true);
-  //   await Future.delayed(Duration(milliseconds: 500));
-  //   if (authController.isAuthenticated) {
-  //     Get.offAllNamed(AppRoutes.main);
-  //   } else {
-  //     Get.offAllNamed(AppRoutes.login);
-  //   }
-  // }
+  void _checkAuthNavigation() async {
+    await Future.delayed(Duration(seconds: 3));
+    final authController = Get.put(AuthController(), permanent: true);
+    await Future.delayed(Duration(milliseconds: 500));
+    if (authController.isAuthenticated) {
+      Get.offAllNamed(AppRoutes.main);
+    } else {
+      Get.offAllNamed(AppRoutes.login);
+    }
+  }
 
   @override
   void dispose() {
