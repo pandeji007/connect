@@ -1,3 +1,4 @@
+import 'package:connect/controller/auth_controller.dart';
 import 'package:connect/firebase_options.dart';
 import 'package:connect/routes/app_page.dart';
 import 'package:connect/themes/app_theme.dart';
@@ -21,6 +22,9 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       initialRoute: AppPage.initial,
       getPages: AppPage.routes,
+      initialBinding: BindingsBuilder(() {
+        Get.put(AuthController(), permanent: true);
+      }),
       debugShowCheckedModeBanner: false,
     );
   }

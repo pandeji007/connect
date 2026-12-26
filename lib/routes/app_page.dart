@@ -1,4 +1,6 @@
+import 'package:connect/controller/forget_password_controller.dart';
 import 'package:connect/routes/app_routes.dart';
+import 'package:connect/views/auth/forget_password_page.dart';
 import 'package:connect/views/auth/login_page.dart';
 import 'package:connect/views/auth/register_page.dart';
 import 'package:connect/views/auth/splash_page.dart';
@@ -27,9 +29,13 @@ class AppPage {
       //   Get.put(RegisterController());
       // }),
     ),
-    // GetPage(name: AppRoutes.forgetPassWord, page:() => const ForgetPasswordPage(),binding: BindingsBuilder((){
-    //   Get.put(ForgetPasswordController());
-    // }), ),
+    GetPage(
+      name: AppRoutes.forgetPassWord,
+      page: () => const ForgetPasswordPage(),
+      binding: BindingsBuilder(() {
+        Get.put(ForgetPasswordController());
+      }),
+    ),
     // GetPage(name: AppRoutes.changePassword, page:() => const ChangePasswordPage(),binding: BindingsBuilder((){
     //   Get.put(ChangePasswordController());
     // }), ),

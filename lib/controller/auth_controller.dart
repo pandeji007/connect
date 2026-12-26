@@ -3,7 +3,6 @@ import 'package:connect/routes/app_routes.dart';
 import 'package:connect/services/auth_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
-import 'package:get/state_manager.dart';
 
 class AuthController extends GetxController {
   final AuthService _authService = AuthService();
@@ -33,7 +32,7 @@ class AuthController extends GetxController {
       }
     } else {
       if (Get.currentRoute != AppRoutes.main) {
-        Get.offAllNamed(AppRoutes.login);
+        Get.offAllNamed(AppRoutes.main);
       }
     }
     if (!_isInitialized.value) {
